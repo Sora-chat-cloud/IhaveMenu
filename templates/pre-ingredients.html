@@ -169,8 +169,10 @@
                 });
             });
 
-            if (finalData.every(m => m.ingredients.length === 0)) {
-                alert("กรุณาเลือกวัตถุดิบอย่างน้อย 1 อย่างครับ 😊");
+            // ตรวจสอบว่าทุกเมนูที่เลือกต้องมีวัตถุดิบอย่างน้อย 1 อย่าง
+            const emptyMenu = finalData.find(m => m.ingredients.length === 0);
+            if (emptyMenu) {
+                alert(`กรุณาเลือกหรือเพิ่มวัตถุดิบอย่างน้อย 1 อย่างสำหรับเมนู "${emptyMenu.name}" ครับ 😊`);
                 return false;
             }
 
